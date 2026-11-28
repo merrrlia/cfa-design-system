@@ -1,0 +1,12 @@
+{
+  "name": "cfa-design-system",
+  "description": "Plugins for designing the CFA Institute exam-prep app in Figma",
+  "owner": { "name": "merrrlia" },
+  "plugins": [
+    {
+      "name": "cfa",
+      "source": "./plugins/cfa",
+      "description": "CFA Institute design system: rules for building Figma layouts, component catalog, tokens"
+    }
+  ]
+}

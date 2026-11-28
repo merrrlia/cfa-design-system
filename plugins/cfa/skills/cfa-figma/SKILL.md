@@ -1,0 +1,140 @@
+---
+name: cfa-figma
+description: "v1.0.0 — Building Figma layouts on the CFA Institute design system (CFA exam-prep app: Nunito, pink→lavender brand gradient, violet accent): component catalog, tokens, sizes, desktop and mobile rules. Use when building any CFA screen, form, sign up / sign in, onboarding step, dashboard, study plan, practice question, pricing, profile, settings, card, list, modal or mobile layout in the CFA institute Figma file or a file that uses its library; when choosing a component, color, spacing, text style, icon or size; when adapting a desktop screen to mobile; when reviewing a CFA mockup for consistency. Triggers: CFA, CFA Institute, дизайн-система CFA, собери экран, макет, мобильная версия, компонент, токен, Figma layout."
+---
+
+# CFA Institute design system — how to build layouts
+
+Source file: **CFA institute**, fileKey `cmDofY8niC0zkvy6a5c7c5`. Components, variables, styles and icons all live in this one file: foundations on Colors / Typography / Spacing, Radius & Effects / Icons, one page per component, templates on **Key screens**. Product screens are on the **design** page: desktop 1440 × 900 frames on top, mobile 390 × 844 in sections **Mobile · Auth / Mobile · Onboarding / Mobile · App** below.
+
+## How the skill is organized
+
+| Reference | What's inside | When to open |
+|---|---|---|
+| references/keys.md | every component: node id, set key, variant keys, properties, local Card slot components | writing a build script, picking a variant |
+| references/tokens.md | collections, modes, all variables with ids, values and keys; text, effect and paint styles | binding colors, spacing, radius, sizes, text |
+| references/icons.md | icon names, ids, keys, typical use | you need an icon |
+| references/changelog.md | version history | releasing a new version |
+
+## Hard rules
+
+1. **System components first.** Anything the system has is taken only from it (keys.md). Why: screens must stay consistent and update when the library changes.
+2. **Don't detach instances, don't draw look-alikes.** If a needed state or property is missing, say so and stop; don't build it from rectangles.
+3. **No raw values.** Color → Theme variables only (never Primitives, never HEX). Padding, gap → `space/*`. Radius → `radius/*`. Strokes → `stroke/*`. Text → text styles only, color → `text/*`. Why: Dark mode and future palette changes only work through tokens.
+4. **One font: Nunito**, through the 9 text styles. Never Inter or another family.
+5. **The brand gradient is for brand moments only:** Primary button, checked controls, avatar and the logo text (paint style `brand/gradient`). Screen backgrounds are `surface/page`, cards `surface/card`. Don't invent gradients.
+6. **One Primary per screen / footer.** Everything else is Secondary or Ghost.
+7. **Theme is a mode on the root frame** (Light default, Dark `115:0`), not a separate layout.
+8. **Icons only from the CFA pack** (icons.md), outline 1.5. Recolor only with `icon/*`, `status/*/fg` or `text/*` tokens.
+9. **Auto layout everywhere.** Every container is auto layout; children Fill or Hug; no absolute positioning inside screens.
+10. **Private building blocks are never inserted directly:** `_Tab item`, `Segmented item`, `Tab`, `_Card slot`, and anything prefixed `_legacy`. Pages under "Archive" (`sandbox (legacy DS)`) and the hand-drawn desktop screens on **design** are not component sources — copy their content, not their layers.
+
+## Catalog: what to use when
+
+| Task | Component | Default |
+|---|---|---|
+| The one main action of a screen, form or footer | Button, Variant=Primary | Size=L, Fill in forms/footers |
+| Alternative next to Primary (Skip, Resend email, Current plan, Continue with Google) | Button, Variant=Secondary | Size=L |
+| Header / in-card action (Edit profile, Flag, Adjust the plan, Upgrade in a card) | Button Secondary or Primary | Size=M |
+| Text action / link (Back, Sign in, Forgot password?, Not now, Log out, Change the goal) | Button, Variant=Ghost | Size=M, Hug |
+| Form not complete yet | Primary, State=Disabled | — |
+| Request in progress ("Signing in…") | Primary, State=Loading | — |
+| Text entry | Input, Size=L | State Default (placeholder) / Filled |
+| Password | Input + Show action, Action = "Show" | — |
+| Field error | Input State=Error + Show helper with the specific fix | — |
+| Form-level error / info | Alert (Tone Error / Info / Success / Warning) | above the fields |
+| Search | Input Size=M, Show label off, leading icon Search | — |
+| Consent, done task | Checkbox | — |
+| Instant setting | Switch, right side of a row | — |
+| Pick one option with a description (onboarding) | Choice card, Indicator=Radio | Fill, gap space/12 |
+| Test answers A–D | Choice card, Indicator=Letter | Selected → Correct / Incorrect after check |
+| Monthly / Annual | Segmented (nested Option 1/2 Selected) | Hug, centered |
+| Page sections (Profile tabs) | Tabs | mobile: inside a horizontal scroll frame |
+| Status label (Done, Today, Planned, Most popular, Save 20%) | Badge, Tone by meaning | — |
+| Confirmation hero (Check your email, You're all set) | Icon badge Size=L | Accent+Mail / Success+Check |
+| Email code | OTP digit ×4 | gap space/12 |
+| Onboarding position | Step | desktop: 4 stacked; mobile: current + "Step N of 4" |
+| Practice navigator | Question pill | desktop grid 5/row; mobile horizontal scroll |
+| Task / summary rows | List item (Show checkbox on for tasks, off for summaries) | Fill |
+| Key metric | Stat (L hero, M tiles) | — |
+| Progress / readiness | Progress (Tone Accent / Success ≥70% / Warning <50%) | see limitation below |
+| User initials | Avatar S (mobile top bar), M (desktop header), L (profile) | — |
+| Block of related content | Card (Raised; Outlined for secondary items) + Content slot | Fill |
+| **Desktop** navigation | Sidebar (current Nav item Active) | 240, left |
+| **Mobile** navigation | Tab bar (Active = section) | 390, bottom |
+| **Mobile** header | Top bar: Brand / Title / Back | 390 × 56, top |
+
+Section mapping for Sidebar and Tab bar: Home → Home; Study plan → Study plan; Practice, Mock exams, practice results → Practice; Mentor → Mentor; Profile, settings, Plans & pricing → Profile (mobile) / Plans & pricing (desktop sidebar).
+
+## Cards
+
+Cards are the **Card** component: Title (Heading/H3), optional Overline (CONTINUE STUDYING, MOST POPULAR) and Meta ("3 tasks · 55 min"). Content goes through the `Content` instance swap to a **local slot component** (`_Home / …`, `_Practice / …`, `_Mobile / …` on Key screens, list in keys.md). Reuse an existing slot when it fits; otherwise create a new local component (auto layout vertical, width = card content width, children Fill, only tokens and text styles) next to the others on Key screens. Never append children into a Card instance. Edit slot content via `setProperties` on the nested slot instance (e.g. `_Mobile / Plan`: Price, Period, Description, Feature 1–4, exposed `CTA` Button).
+
+Small metric tiles (Profile stats) and grouped lists outside a Card: auto layout frame `surface/card` + `radius/lg` + padding `space/16` + effect style `Shadow/Card`.
+
+## Color roles (Theme)
+
+- Text: `text/primary` titles and values, `text/secondary` descriptions, `text/muted` meta, captions, inactive tabs, `text/link` inline accent text, `text/disabled`.
+- Surfaces: `surface/page` screen background, `surface/card` cards, top/tab bars, footers and auth screens, `surface/subtle` and `surface/track` tracks/empty cells, `surface/accent-subtle` highlighted info blocks (first session, answer explanation).
+- Lines: `border/default` dividers and bar edges (`stroke/default`), `border/selected` selected cards.
+- Status: `status/{error|success|warning|info}/{fg|bg|border}` — success/check marks use `status/success/fg`.
+
+## Typography
+
+9 styles, Nunito: Display/XL (hero numbers: 112 days, 16 / 20), Heading/H1 (desktop page title, prices), Heading/H2 (form / screen title on mobile, onboarding questions), Heading/H3 (card titles, logo, Top bar title), Body/L, Body/M (descriptions), Label/L (question text, large button labels), Label/M (field labels, list titles, small buttons), Caption (meta, helper, overline, copyright).
+
+## Sizes
+
+| Size | Height | Token | Where |
+|---|---|---|---|
+| L | 56 | `size/control-l` | buttons and inputs in forms, onboarding, pricing, footers |
+| M | 40 | `size/control-m` | search, in-card and header buttons, Ghost links, Back |
+| Icons | 16 / 20 / 24 | `size/icon-*` | inline lists / inputs / navigation |
+
+One control size per row. Radii: `radius/md` 12 controls and info blocks, `radius/lg` 16 cards and tiles, `radius/full` pills, `radius/xs` 6 small cells. Spacing scale 0/2/4/8/12/16/20/24/32/40/48/64.
+
+## Desktop vs mobile
+
+| | Desktop | Mobile |
+|---|---|---|
+| Frame | 1440 × 900 | 390 × 844, fixed height, clip content |
+| App navigation | Sidebar left | Top bar top + Tab bar bottom |
+| Auth (sign up, sign in, reset) | white form panel left + illustration / feature cards right | single column on `surface/card`: Top bar (Brand without avatar on entry screens, Back on steps) → titles → fields → actions; copyright Caption on Welcome |
+| Onboarding | stepper panel left, question right | Top bar (Brand on step 1, Back + "Setting up your plan" on 2–4) → Step row → H2 question → Choice cards; **Footer** pinned with Primary Continue |
+| Page padding | `space/40` | `space/20` |
+| Gap between blocks | `space/24` | `space/16` (`space/20`–`24` for onboarding / confirmation) |
+| Rows of cards | 2 columns (756 + 340) | one column, Cards Fill |
+| Stats | row of 4 in a card | 2 × 2 tiles |
+| Buttons | Hug in headers and cards | Fill in forms and footers; Ghost links Hug |
+| Practice session | top bar with Exit / title / Flag + question grid card on the right | session header (Ghost Exit, title, Secondary Flag, progress), pills in a horizontal scroll row, answers stacked, Footer with Skip + Check answer; no Tab bar |
+| Pricing | 3 plan cards in a row | Segmented + plan Cards stacked (recommended = Raised + MOST POPULAR, others Outlined) |
+
+Mobile screen structure: `[Top bar or session header] [Content: auto layout vertical, Fill height, clip content, vertical scrolling, padding 20, gap 16] [Footer with pinned actions, optional] [Tab bar, in-app only]`. Footer: `surface/card`, top border `border/default`, padding `space/16` / `space/20` / `space/24`, gap `space/8`–`12`. Only Content scrolls.
+
+## Prototype
+
+Mobile screens are wired in the flow **"Mobile flow"** (start: Mobile / Welcome). When you add a screen: Top bar Back → action BACK; Tab bar items (`Tab / Home` …) → that section's root screen (skip the current one — Figma rejects navigating to the same frame); buttons → the next screen with Dissolve 200 ms. Don't create new flows by accident: after adding reactions, check `page.flowStartingPoints` and remove duplicates.
+
+## Working with instances in scripts
+
+- Pick variants by `variantProperties` from the set's children, not by guessing keys.
+- Text/boolean/swap property keys carry a `#id` suffix: map by prefix — `Object.keys(inst.componentProperties).find(k => k.split('#')[0] === 'Label')`.
+- Nested instances (Segmented `Option 1/2`, Tabs `Tab 1…5`, Top bar `Back` / `Avatar`, Tab bar `Tab / …`, slot `CTA`) are edited with their own `setProperties`.
+- Set `layoutSizingHorizontal = 'FILL'` only after appending to an auto layout parent. Wrapping text: Fill + `textAutoResize = 'HEIGHT'`.
+- Logo: a TEXT "CFA Institute" with Heading/H3 and fill style `brand/gradient` (Top bar Brand already contains it).
+- Bind padding / gap with `setBoundVariable`, colors with `setBoundVariableForPaint` (reassign the returned paint).
+
+## What the system doesn't have
+
+Don't build a missing component out of frames. Say what's missing and suggest the closest existing one. Known gaps:
+- **Progress fill is fixed at 64%** — the instance's Fill layer can't be resized, so every bar looks 64% (Value text is correct). Mention it when exact progress matters.
+- **No Google icon** — "Continue with Google" is a Secondary button without an icon.
+- **No Divider** — "or" between buttons is a centered Caption `text/muted`.
+- No Modal / Bottom sheet, Dropdown / Select, Toast, Empty state, Date picker, mobile Mentor screen. Build only from tokens and text styles if asked, and flag them as candidates for the system.
+
+## Workflow
+
+1. Read the rules and catalog here; open keys.md for the components you need, tokens.md for ids.
+2. Inspect the target file: existing screens on **design**, the right section (desktop row or the mobile section), slot components on Key screens.
+3. Build top-down: root frame (fill `surface/page` or `surface/card`) → Top bar / header → Content → Footer / Tab bar → component instances → text with styles.
+4. Screenshot and check before handing off: no detached instances, no raw colors or numbers, all text styled in Nunito, one Primary, one control size per row, nothing clipped, mobile nav pinned, new screens wired into the prototype.
