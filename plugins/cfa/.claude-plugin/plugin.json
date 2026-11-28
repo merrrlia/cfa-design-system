@@ -1,7 +1,7 @@
 {
   "name": "cfa",
   "description": "CFA Institute design system: rules for building Figma layouts, component catalog, tokens",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": { "name": "merrrlia" },
   "keywords": ["figma", "design-system", "cfa"]
 }

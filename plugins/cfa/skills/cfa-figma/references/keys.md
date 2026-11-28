@@ -488,12 +488,14 @@ Not library components (prefix `_`). Use them as Card → Content; create a new 
 | `_Practice / Question grid` | `124:424` | Desktop practice: Question pills 5×4 |
 | `_Mobile / Week schedule` | `150:409` | Mobile Study plan: day rows with Badge |
 | `_Mobile / Plan overview` | `150:452` | Mobile Study plan: phases + Adjust the plan |
-| `_Mobile / Plan` | `150:481` | Pricing card body: props Price, Period, Description, Feature 1–4, Show feature 4; exposed `CTA` Button |
+| `_Mobile / Plan` | `150:481` | Pricing card body (Plans, Mentor upsell): props Price, Period, Description, Feature 1–4, Show feature 4; exposed `CTA` Button (Size L) |
 | `_Mobile / Activity grid` | `150:512` | Profile: Study activity heatmap |
 | `_Mobile / Goal` | `150:598` | Profile: Your goal |
 | `_Mobile / Plan status` | `150:617` | Profile: Plan usage + Upgrade |
 | `_Mobile / Notifications` | `150:633` | Settings: rows text + Switch |
 | `_Mobile / Subscription` | `150:646` | Settings: plan text + See plans |
+| `_Mobile / Next exam` | `165:466` | Mock exams: next exam — Badges (duration, questions, level), description, exposed `CTA` Button Primary M |
+| `_Mobile / Exam list` | `165:484` | Mock exams: exam rows with score / status Badge (Success ≥70%, Warning <70%, Accent Next, Neutral Locked) |
 
 ## Stat
 

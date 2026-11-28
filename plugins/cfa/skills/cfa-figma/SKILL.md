@@ -1,11 +1,11 @@
 ---
 name: cfa-figma
-description: "v1.0.0 — Building Figma layouts on the CFA Institute design system (CFA exam-prep app: Nunito, pink→lavender brand gradient, violet accent): component catalog, tokens, sizes, desktop and mobile rules. Use when building any CFA screen, form, sign up / sign in, onboarding step, dashboard, study plan, practice question, pricing, profile, settings, card, list, modal or mobile layout in the CFA institute Figma file or a file that uses its library; when choosing a component, color, spacing, text style, icon or size; when adapting a desktop screen to mobile; when reviewing a CFA mockup for consistency. Triggers: CFA, CFA Institute, дизайн-система CFA, собери экран, макет, мобильная версия, компонент, токен, Figma layout."
+description: "v1.0.1 — Building Figma layouts on the CFA Institute design system (CFA exam-prep app: Nunito, pink→lavender brand gradient, violet accent): component catalog, tokens, sizes, desktop and mobile rules. Use when building any CFA screen, form, sign up / sign in, onboarding step, dashboard, study plan, practice question, pricing, profile, settings, card, list, modal or mobile layout in the CFA institute Figma file or a file that uses its library; when choosing a component, color, spacing, text style, icon or size; when adapting a desktop screen to mobile; when reviewing a CFA mockup for consistency. Triggers: CFA, CFA Institute, дизайн-система CFA, собери экран, макет, мобильная версия, компонент, токен, Figma layout."
 ---
 
 # CFA Institute design system — how to build layouts
 
-Source file: **CFA institute**, fileKey `cmDofY8niC0zkvy6a5c7c5`. Components, variables, styles and icons all live in this one file: foundations on Colors / Typography / Spacing, Radius & Effects / Icons, one page per component, templates on **Key screens**. Product screens are on the **design** page: desktop 1440 × 900 frames on top, mobile 390 × 844 in sections **Mobile · Auth / Mobile · Onboarding / Mobile · App** below.
+Source file: **CFA institute**, fileKey `cmDofY8niC0zkvy6a5c7c5`. Components, variables, styles and icons all live in this one file: foundations on Colors / Typography / Spacing, Radius & Effects / Icons, one page per component, templates on **Key screens**. Product screens are on the **design** page: desktop 1440 × 900 frames on top, mobile 390 × 844 in sections **Mobile · Auth / Mobile · Onboarding / Mobile · App** below; Mobile / Mock exams and Mobile / Mentor are in the section **Skill test · cfa-figma 1.0.0**.
 
 ## How the skill is organized
 
@@ -35,7 +35,8 @@ Source file: **CFA institute**, fileKey `cmDofY8niC0zkvy6a5c7c5`. Components, va
 |---|---|---|
 | The one main action of a screen, form or footer | Button, Variant=Primary | Size=L, Fill in forms/footers |
 | Alternative next to Primary (Skip, Resend email, Current plan, Continue with Google) | Button, Variant=Secondary | Size=L |
-| Header / in-card action (Edit profile, Flag, Adjust the plan, Upgrade in a card) | Button Secondary or Primary | Size=M |
+| Header / in-card action (Edit profile, Flag, Adjust the plan, Upgrade in a card, Start mock exam) | Button Secondary or Primary | Size=M |
+| Pricing plan CTA (the plan card body `_Mobile / Plan`) | Button Primary / Secondary | Size=L — the only L button inside a card |
 | Text action / link (Back, Sign in, Forgot password?, Not now, Log out, Change the goal) | Button, Variant=Ghost | Size=M, Hug |
 | Form not complete yet | Primary, State=Disabled | — |
 | Request in progress ("Signing in…") | Primary, State=Loading | — |
@@ -66,6 +67,8 @@ Source file: **CFA institute**, fileKey `cmDofY8niC0zkvy6a5c7c5`. Components, va
 
 Section mapping for Sidebar and Tab bar: Home → Home; Study plan → Study plan; Practice, Mock exams, practice results → Practice; Mentor → Mentor; Profile, settings, Plans & pricing → Profile (mobile) / Plans & pricing (desktop sidebar).
 
+Root screen of each mobile tab (what the Tab bar item opens): Home → Mobile / Home; Study plan → Mobile / Study plan; Practice → **Mobile / Mock exams** (the practice session screens open only from Start / Continue buttons, never from the tab); Mentor → Mobile / Mentor; Profile → Mobile / Profile.
+
 ## Cards
 
 Cards are the **Card** component: Title (Heading/H3), optional Overline (CONTINUE STUDYING, MOST POPULAR) and Meta ("3 tasks · 55 min"). Content goes through the `Content` instance swap to a **local slot component** (`_Home / …`, `_Practice / …`, `_Mobile / …` on Key screens, list in keys.md). Reuse an existing slot when it fits; otherwise create a new local component (auto layout vertical, width = card content width, children Fill, only tokens and text styles) next to the others on Key screens. Never append children into a Card instance. Edit slot content via `setProperties` on the nested slot instance (e.g. `_Mobile / Plan`: Price, Period, Description, Feature 1–4, exposed `CTA` Button).
@@ -87,8 +90,8 @@ Small metric tiles (Profile stats) and grouped lists outside a Card: auto layout
 
 | Size | Height | Token | Where |
 |---|---|---|---|
-| L | 56 | `size/control-l` | buttons and inputs in forms, onboarding, pricing, footers |
-| M | 40 | `size/control-m` | search, in-card and header buttons, Ghost links, Back |
+| L | 56 | `size/control-l` | buttons and inputs in forms, onboarding, footers, pricing plan CTA |
+| M | 40 | `size/control-m` | search, header buttons, every other in-card button, Ghost links, Back |
 | Icons | 16 / 20 / 24 | `size/icon-*` | inline lists / inputs / navigation |
 
 One control size per row. Radii: `radius/md` 12 controls and info blocks, `radius/lg` 16 cards and tiles, `radius/full` pills, `radius/xs` 6 small cells. Spacing scale 0/2/4/8/12/16/20/24/32/40/48/64.
@@ -130,7 +133,7 @@ Don't build a missing component out of frames. Say what's missing and suggest th
 - **Progress fill is fixed at 64%** — the instance's Fill layer can't be resized, so every bar looks 64% (Value text is correct). Mention it when exact progress matters.
 - **No Google icon** — "Continue with Google" is a Secondary button without an icon.
 - **No Divider** — "or" between buttons is a centered Caption `text/muted`.
-- No Modal / Bottom sheet, Dropdown / Select, Toast, Empty state, Date picker, mobile Mentor screen. Build only from tokens and text styles if asked, and flag them as candidates for the system.
+- No Modal / Bottom sheet, Dropdown / Select, Toast, Empty state, Date picker, desktop Mock exams and Mentor screens. Build only from tokens and text styles if asked, and flag them as candidates for the system.
 
 ## Workflow
 
