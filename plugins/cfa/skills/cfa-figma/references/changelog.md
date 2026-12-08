@@ -2,6 +2,15 @@
 
 Each release: edit SKILL.md or references → bump the version in `plugins/cfa/.claude-plugin/plugin.json` and at the start of the SKILL.md description → add an entry here → commit → push.
 
+## 1.1.0 — 2026-12-08
+
+From idea to layout.
+- New skill **cfa-brainstorm**: questions one at a time → brief (`references/brief-template.md`) → FigJam screen flow (`references/flow-rules.md`). Screen codes use Latin lane letters (A1, B2).
+- cfa-figma SKILL.md: section "Flow layout: section, lanes, arrows" (15 rules), description mentions flow sections.
+- references/arrows.md: cloning the FigJam arrow sample (201:1866) from page _service; tested — line type before magnets, Nunito label, straight vertical arrows need aligned x.
+- Figma: new page _service with component set `Flow / Heading` (203:12, Size = Section / Lane / Screen) and section "Arrow sample".
+- references/keys.md: Flow / Heading.
+
 ## 1.0.1 — 2026-11-28
 
 From the first skill test (Mock exams and Mentor mobile screens).

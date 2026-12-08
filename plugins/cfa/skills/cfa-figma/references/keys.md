@@ -37,6 +37,7 @@ How to insert:
 | Segmented item (private) | Segmented | `121:160` | `e5e3ade98239b6350a6fa0c6ec20a67ec9f559ce` | set |
 | Tab (private) | Tabs | `121:187` | `5a39d1fe21efd9cffeb50ca6f7db67d83342ead0` | set |
 | _Card slot (private) | Card | `121:307` | `207a6bcc45730c9abb6c5c92542a835d2c9bd1ae` | component |
+| Flow / Heading (flow sections only) | _service | `203:12` | `e9d0078c976ac1e7f81831cf09e1ea7d6476ed83` | set |
 
 ---
 
@@ -556,3 +557,24 @@ Mobile app navigation, 390 wide, last child of the screen. Active = current sect
 |---|---|---|
 | State=Default | `144:153` | `515bf0436f2b7f750fed64c537795e74c5fbfb6a` |
 | State=Active | `144:157` | `dc380499f7465c8ab5fbdea8626627175bccb341` |
+
+---
+
+## Flow / Heading
+
+Labels of flow sections (page _service). Not used inside screens.
+
+| Property | Type | Values / default |
+|---|---|---|
+| `Title#203:0` | TEXT | `A1 · Screen name` |
+| `Description#203:4` | TEXT | `When: tapped “Continue”` |
+| `Show description#203:8` | BOOLEAN | `true` |
+| `Size` | VARIANT | Section / Lane / Screen |
+
+| Variant | Node id | Key | Use |
+|---|---|---|---|
+| Size=Section | `203:3` | `cf1da531a3fcb67c41a49621ec71a94106c43ca1` | section header, width 800: Heading/H1 + Body/L |
+| Size=Lane | `203:6` | `0c699505166b17624b9a30f42a7858b46ca536f4` | lane title, width = screen width, Show description off: Heading/H2 |
+| Size=Screen | `203:9` | `88724c58cea883be5cc074d1ac69267154caa3e8` | screen label, width 480: Heading/H3 + "When: …" Body/M |
+
+Notes under screens are **Alert Tone=Info**, width 320.

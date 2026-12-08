@@ -6,7 +6,7 @@
     {
       "name": "cfa",
       "source": "./plugins/cfa",
-      "description": "CFA Institute design system: rules for building Figma layouts, component catalog, tokens"
+      "description": "CFA Institute design system: product brainstorm (brief + FigJam flow) and rules for building Figma layouts, component catalog, tokens"
     }
   ]
 }
