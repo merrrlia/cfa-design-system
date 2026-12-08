@@ -1,7 +1,7 @@
 {
   "name": "cfa",
   "description": "CFA Institute design system: product brainstorm (brief + FigJam flow) and rules for building Figma layouts, component catalog, tokens",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "author": { "name": "merrrlia" },
   "keywords": ["figma", "design-system", "cfa"]
 }

@@ -1,6 +1,6 @@
 ---
 name: cfa-brainstorm
-description: "v1.0.0 — Брейншторм продукта CFA Institute (приложение подготовки к экзамену CFA): от идеи к брифу фичи и блок-схеме экранов в FigJam, по которым скилл cfa-figma собирает макеты. Use when exploring a product idea or a new feature for the CFA app, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Триггеры: брейншторм, идея, новая фича, сценарий, флоу, блок-схема, бриф."
+description: "v1.0.1 — Брейншторм продукта CFA Institute (приложение подготовки к экзамену CFA): от идеи к брифу фичи и блок-схеме экранов в FigJam, по которым скилл cfa-figma собирает макеты. Use when exploring a product idea or a new feature for the CFA app, brainstorming, stress-testing an idea, or when a feature needs a brief, a screen list or a user flow diagram before design. Триггеры: брейншторм, идея, новая фича, сценарий, флоу, блок-схема, бриф."
 ---
 
 # Брейншторм продукта CFA Institute
@@ -39,6 +39,12 @@ description: "v1.0.0 — Брейншторм продукта CFA Institute (п
 4. Подпись перехода — действие пользователя его словами:
    «нажал «Оплатить»».
 5. Макеты не собирать. Это работа cfa-figma.
+6. Язык. Текст брифа — на языке человека. Всё, что попадает на холст
+   Figma, — на языке интерфейса (у CFA английский): названия экранов,
+   заголовки дорожек, подписи стрелок на схеме, сценарии в заголовках
+   «### A · <Lane name>». Иначе в секции смешаются два языка.
+7. Автор в брифе — человек, для которого делается фича, а не скилл.
+   Имени не знаешь — спроси.
 
 ## Что уже есть в продукте
 

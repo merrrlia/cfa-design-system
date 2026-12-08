@@ -4,9 +4,9 @@
 
 ## Rules
 
-- One diagram transition = one arrow. Its label is the same as on the FigJam arrow.
+- One forward transition = one arrow. Its label is the same as on the FigJam arrow; through a diamond, add the branch: “tapped “Check answer” · correct”. Returns, loops and second-and-later alternative states get a note instead (SKILL.md rules 14–15).
 - From the right edge of a screen to the left edge of the next one. With a theme pair: from the **Light** (right) screen to the **Dark** (left) screen of the next pair.
-- Moving to the next row: a vertical arrow, `BOTTOM` → `TOP`.
+- Moving to another row: a vertical arrow Light → Light between pairs standing at the same x, `BOTTOM` → `TOP` (or `TOP` → `BOTTOM` when the target row is above).
 - Line `STRAIGHT`, stroke weight 4, arrow head only at the end (`ARROW_LINES`), start `NONE`.
 - Color: Theme `accent/default` (`VariableID:106:103`) — visible on the section background and on both Light and Dark screens. Label: Nunito Medium, `text/secondary`.
 - An arrow never goes through a screen. A diagonal across a row means the screens are in the wrong place: move them first.
@@ -51,13 +51,13 @@ async function arrow(section, from, to, label, vertical = false) {
   return a;
 }
 // usage: await arrow(section, lightA1, darkA2, 'tapped “Start”');
-//        await arrow(section, lightA3, darkB1, 'tapped “Pay”', true);
+//        await arrow(section, lightA3, lightB1, 'tapped “Pay”', true);
 ```
 
 ## Traps
 
 - Set `connectorLineType` **before** `connectorStart` / `connectorEnd`. Set after, it silently resets both magnets to `CENTER`: horizontal arrows then start inside the screens and vertical ones go diagonal.
-- A vertical arrow is straight only if the next lane's first screen stands exactly under the screen it comes from (same x). With a theme pair the arrow leaves the Light screen, so the next lane's Dark screen goes at that Light screen's x — this is the "row shifted right".
+- A vertical arrow is straight only if the target pair stands exactly under the source pair (same x). Connect Light to Light.
 - The sample's label is Inter (FigJam default). Every clone must get Nunito, or the section breaks rule 4.
 - `a.text` is a text sublayer: no text styles (`setTextStyleIdAsync` does not exist on it) — set `fontName` and bind `fills` instead.
 - Deleting a screen deletes the arrows attached to it. Re-bind first (`connectorStart` / `connectorEnd` to the new screen), then delete the old one.

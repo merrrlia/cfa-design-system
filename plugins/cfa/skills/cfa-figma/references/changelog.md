@@ -2,6 +2,14 @@
 
 Each release: edit SKILL.md or references → bump the version in `plugins/cfa/.claude-plugin/plugin.json` and at the start of the SKILL.md description → add an entry here → commit → push.
 
+## 1.1.1 — 2026-12-08
+
+From the first full run (feature mistakes-review).
+- cfa-figma SKILL.md: one language on the canvas (rule 13); returns and loops are notes, not arrows (14); alternative states in one column, arrow to the first only (15); vertical arrows Light → Light between pairs at the same x (5); final check covers diagonals, language and transitions (18). Mixed Russian/English labels, missing back-arrows and diagonals across 3 rows in the first run.
+- references/arrows.md: forward transitions only, label through a diamond, Light → Light verticals.
+- cfa-brainstorm 1.0.1: canvas labels and the diagram in the interface language; the brief's author is the person.
+- cfa-brainstorm flow-rules.md: rule 10, diagram language.
+
 ## 1.1.0 — 2026-12-08
 
 From idea to layout.
