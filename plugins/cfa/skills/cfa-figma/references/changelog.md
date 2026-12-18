@@ -2,6 +2,14 @@
 
 Each release: edit SKILL.md or references → bump the version in `plugins/cfa/.claude-plugin/plugin.json` and at the start of the SKILL.md description → add an entry here → commit → push.
 
+## 1.2.0 — 2026-12-18
+
+From idea to layout: four skills in the plugin.
+- New skills, copied unchanged with their LICENSE: **product-brainstorming** (anthropics/knowledge-work-plugins, Apache 2.0) and **grilling** (mattpocock/skills, MIT). Update them only by re-copying; own rules go into idea-to-flow and cfa-figma.
+- cfa-brainstorm renamed to **idea-to-flow** 1.0.0: no own brainstorm any more — takes decisions after product-brainstorming and grilling, asks only what is missing, writes the brief and the FigJam flow. New rule: mobile and web share codes and one diagram.
+- idea-to-flow brief-template.md: section "Решения", column "Платформы" in the screen table. flow-rules.md: one diagram per feature for both platforms.
+- cfa-figma SKILL.md: section renamed "Flow to design"; one feature = two sections, "<Feature> — mobile" and "<Feature> — web", same codes and arrows; platform-only screens; frame name `Web / …`; final check covers both sections. Description: flow to design, mobile and web, by brief and chart.
+
 ## 1.1.1 — 2026-12-08
 
 From the first full run (feature mistakes-review).

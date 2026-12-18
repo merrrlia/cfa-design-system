@@ -1,6 +1,6 @@
 ---
 name: cfa-figma
-description: "v1.1.1 — Building Figma layouts on the CFA Institute design system (CFA exam-prep app: Nunito, pink→lavender brand gradient, violet accent): component catalog, tokens, sizes, desktop and mobile rules. Use when building any CFA screen, form, sign up / sign in, onboarding step, dashboard, study plan, practice question, pricing, profile, settings, card, list, modal or mobile layout in the CFA institute Figma file or a file that uses its library; when choosing a component, color, spacing, text style, icon or size; when adapting a desktop screen to mobile; when reviewing a CFA mockup for consistency; when laying out a feature flow section from a brief and a FigJam diagram (lanes, screen labels, notes, arrows). Triggers: CFA, CFA Institute, дизайн-система CFA, собери экран, макет, мобильная версия, компонент, токен, Figma layout, flow, секция, сценарий по брифу, стрелки."
+description: "v1.2.0 — Building Figma layouts on the CFA Institute design system (CFA exam-prep app: Nunito, pink→lavender brand gradient, violet accent): component catalog, tokens, sizes, desktop and mobile rules. Use when building any CFA screen, form, sign up / sign in, onboarding step, dashboard, study plan, practice question, pricing, profile, settings, card, list, modal or mobile layout in the CFA institute Figma file or a file that uses its library; when choosing a component, color, spacing, text style, icon or size; when adapting a desktop screen to mobile; when reviewing a CFA mockup for consistency; when turning a flow into design: mobile and web sections built by brief and chart (brief.md from idea-to-flow + FigJam diagram: lanes, screen labels, notes, arrows). Triggers: flow to design, mobile and web, by brief and chart, по брифу и схеме, CFA, CFA Institute, дизайн-система CFA, собери экран, макет, мобильная версия, компонент, токен, Figma layout, flow, секция, сценарий по брифу, стрелки."
 ---
 
 # CFA Institute design system — how to build layouts
@@ -143,11 +143,11 @@ Don't build a missing component out of frames. Say what's missing and suggest th
 3. Build top-down: root frame (fill `surface/page` or `surface/card`) → Top bar / header → Content → Footer / Tab bar → component instances → text with styles.
 4. Screenshot and check before handing off: no detached instances, no raw colors or numbers, all text styled in Nunito, one Primary, one control size per row, nothing clipped, mobile nav pinned, new screens wired into the prototype.
 
-## Flow layout: section, lanes, arrows
+## Flow to design: sections, lanes, arrows
 
-Before building a feature's screens, read `features/<feature>/brief.md` and the FigJam diagram linked in it (`get_figjam`). Take screens, codes, labels and transitions from there. No brief or no diagram → ask to run **cfa-brainstorm** first; never build a flow from a feature name alone.
+Before building a feature's screens, read `features/<feature>/brief.md` and the FigJam diagram linked in it (`get_figjam`). Take screens, codes, labels and transitions from there. No brief or no diagram → ask to run **idea-to-flow** first; never build a flow from a feature name alone.
 
-1. One feature = one Figma section on **design**: "<Area> — flows".
+1. One feature = **two** Figma sections on **design**: "<Feature> — mobile" and "<Feature> — web", one under the other. Same codes, lanes, labels, notes and arrows in both. A screen the brief marks for one platform only (column "Platforms") goes only into that section; keep its column empty in the other so codes stay aligned. Brief says one platform only → one section.
 2. Section header: `Flow / Heading` Size=Section (Title + one-line Description), at x 100, y 40 inside the section.
 3. Lanes top to bottom in the order the user walks them. One FigJam frame (subgraph) = one lane. Inside a lane, screens left to right by step, one row, no wrapping.
 4. A branch gets its own row under the screen where it starts; the first branch screen goes in the next column, not at the end of the main row.
@@ -156,12 +156,12 @@ Before building a feature's screens, read `features/<feature>/brief.md` and the 
 7. Screen label: `Flow / Heading` Size=Screen, Title "<code> · <name>", Description "When: <user action in their words>" (not "When: state = paid"). Bottom edge 18 px above the screen, width 480.
 8. Note: **Alert Tone=Info** (the system's notice component), under the screen, gap 32, width 320; several notes stacked with step 12. A note says what matters on the screen and why (rule, limit, behaviour). Open questions stay in the brief, never on screens.
 9. Two themes: Dark on the left (`115:0`), Light on the right at the same y — a clone of the dark screen with Theme mode Light (`106:1`), never rebuilt by hand. One theme: notes go to the right of the screen instead.
-10. Grid: mobile 390 × 844, Light copy at x + 430, column step 1100. Desktop 1440 × 900, Light copy at x + 1520, column step 3400. Row step: tallest screen in the row + 600. Layout first, arrows after.
-11. Frame name: "<Area> / <code> · <name> · <theme>", e.g. `Mobile / B2 · Checkout · Dark`.
+10. Grid: mobile 390 × 844, Light copy at x + 430, column step 1100. Web 1440 × 900 (desktop layout: Sidebar, not Tab bar — see Desktop vs mobile), Light copy at x + 1520, column step 3400. Row step: tallest screen in the row + 600. Layout first, arrows after.
+11. Frame name: "<Area> / <code> · <name> · <theme>", e.g. `Mobile / B2 · Checkout · Dark`, `Web / B2 · Checkout · Dark`.
 12. Arrows are only clones of the FigJam connector on page **_service** (section "Arrow sample"); recipe in references/arrows.md. One arrow per forward transition, labelled with the same action as in FigJam (rules 14–15 say when a note replaces it).
-13. Language: every label on the canvas (lane titles, screen labels, "When:", notes, arrow labels) is in the interface language — English for CFA. If the FigJam diagram is in another language, ask to redraw it with cfa-brainstorm; don't mix languages in one section.
+13. Language: every label on the canvas (lane titles, screen labels, "When:", notes, arrow labels) is in the interface language — English for CFA. If the FigJam diagram is in another language, ask to redraw it with idea-to-flow; don't mix languages in one section.
 14. Returns and loops (Back, Try again, Next question back to the same screen, Done → Home, retry) are **notes on the source screen**, not arrows: a straight arrow backwards always crosses screens. Name the target by code ("Not the last question → B3").
 15. Alternative states that replace one screen (empty, error, nothing due) stand in one column, one under another. Only the first gets an arrow; every other one gets a note "Shown instead of <code> when …, from <codes>".
 16. Data is continuous: the same course, question, price and user on every screen of the flow. Placeholder text ("Title", "Lorem") is a mistake.
 17. Added or removed a screen → renumber codes along the path with no gaps, fix labels, "When:" lines and arrows.
-18. Before handing off, screenshot the section: no arrow crosses a screen or goes diagonal across more than one row, no labels overlap, one language, every diagram node is in the section, every diagram transition is an arrow or a note.
+18. Before handing off, screenshot both sections: no arrow crosses a screen or goes diagonal across more than one row, no labels overlap, one language, every diagram node is in each section (except screens the brief marks for the other platform), every diagram transition is an arrow or a note, mobile and web use the same codes and the same data.

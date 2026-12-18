@@ -2,6 +2,7 @@
 
 Рисуй через generate_diagram, тип flowchart LR. Перед вызовом
 загрузи навык figma-generate-diagram из плагина Figma.
+Одна фича — одна схема, общая для mobile и web.
 
 | Фигура | Что значит | Mermaid |
 |---|---|---|
