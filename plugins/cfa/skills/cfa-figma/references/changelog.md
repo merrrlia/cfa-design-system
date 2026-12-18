@@ -2,6 +2,14 @@
 
 Each release: edit SKILL.md or references → bump the version in `plugins/cfa/.claude-plugin/plugin.json` and at the start of the SKILL.md description → add an entry here → commit → push.
 
+## 1.2.1 — 2026-12-18
+
+From the exam card CSE5134 UX/UI Design.
+- cfa-figma: new screens are 375 × 812 (mobile) and 1440 × 1024 (web); flow sections never use 390 × 844 or 1440 × 900. Light copy offset for mobile x + 415. Top bar and Tab bar Fill the screen width (tested at 375: no overflow); keys.md updated.
+- cfa-figma: every screen in a flow section has at least one note (rule 8); a note that explains a layout decision names its UX law or WCAG 2.2 rule; final check (rule 18) covers frame sizes, labels, "When:" and notes.
+- New references/ux-laws.md: each rule of the skill mapped to a UX law or a WCAG 2.2 criterion, plus how to defend one decision. Description triggers: UX law, WCAG, защита.
+- idea-to-flow 1.0.1: empty, loading and error decided for every screen (asked if grilling left them open); "Состояния" column never empty; final cross-check shown as a table "Code in brief | Node on chart".
+
 ## 1.2.0 — 2026-12-18
 
 From idea to layout: four skills in the plugin.

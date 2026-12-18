@@ -515,7 +515,7 @@ Key number with a caption. Size L (Display/XL) = one hero metric per card (Exam 
 
 ## Top bar (mobile)
 
-Mobile header, 390 × 56, first child of the screen. Type=Brand (gradient logo + avatar) on Home and on auth/onboarding roots (Show avatar off); Type=Title (screen title + avatar) on other tab roots (Study plan, Practice, Mentor, Profile); Type=Back (Ghost M "Back" + centered Title) on nested screens (Plans, settings, auth steps, onboarding steps 2–4; Title may be empty). Exposed nested instance: `Avatar`; the Back button is the nested `Back` instance.
+Mobile header, 390 × 56 in the library; in a screen set it to Fill (375 × 56 in a 375 frame — tested, no overflow), first child of the screen. Type=Brand (gradient logo + avatar) on Home and on auth/onboarding roots (Show avatar off); Type=Title (screen title + avatar) on other tab roots (Study plan, Practice, Mentor, Profile); Type=Back (Ghost M "Back" + centered Title) on nested screens (Plans, settings, auth steps, onboarding steps 2–4; Title may be empty). Exposed nested instance: `Avatar`; the Back button is the nested `Back` instance.
 
 | Property | Type | Values / default |
 |---|---|---|
@@ -531,7 +531,7 @@ Mobile header, 390 × 56, first child of the screen. Type=Brand (gradient logo +
 
 ## Tab bar (mobile)
 
-Mobile app navigation, 390 wide, last child of the screen. Active = current section: Home, Study plan, Practice, Mentor, Profile. Mapping: Mock exams → Practice; Plans & pricing and settings → Profile. Not used on auth, onboarding and practice-session screens. Children `Tab / Home` … `Tab / Profile` (_Tab item) are the prototype hotspots.
+Mobile app navigation, 390 wide in the library; in a screen set it to Fill (375 in a 375 frame — tested, no overflow), last child of the screen. Active = current section: Home, Study plan, Practice, Mentor, Profile. Mapping: Mock exams → Practice; Plans & pricing and settings → Profile. Not used on auth, onboarding and practice-session screens. Children `Tab / Home` … `Tab / Profile` (_Tab item) are the prototype hotspots.
 
 | Property | Type | Values / default |
 |---|---|---|

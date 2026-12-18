@@ -1,11 +1,11 @@
 ---
 name: cfa-figma
-description: "v1.2.0 — Building Figma layouts on the CFA Institute design system (CFA exam-prep app: Nunito, pink→lavender brand gradient, violet accent): component catalog, tokens, sizes, desktop and mobile rules. Use when building any CFA screen, form, sign up / sign in, onboarding step, dashboard, study plan, practice question, pricing, profile, settings, card, list, modal or mobile layout in the CFA institute Figma file or a file that uses its library; when choosing a component, color, spacing, text style, icon or size; when adapting a desktop screen to mobile; when reviewing a CFA mockup for consistency; when turning a flow into design: mobile and web sections built by brief and chart (brief.md from idea-to-flow + FigJam diagram: lanes, screen labels, notes, arrows). Triggers: flow to design, mobile and web, by brief and chart, по брифу и схеме, CFA, CFA Institute, дизайн-система CFA, собери экран, макет, мобильная версия, компонент, токен, Figma layout, flow, секция, сценарий по брифу, стрелки."
+description: "v1.2.1 — Building Figma layouts on the CFA Institute design system (CFA exam-prep app: Nunito, pink→lavender brand gradient, violet accent): component catalog, tokens, sizes, desktop and mobile rules. Use when building any CFA screen, form, sign up / sign in, onboarding step, dashboard, study plan, practice question, pricing, profile, settings, card, list, modal or mobile layout in the CFA institute Figma file or a file that uses its library; when choosing a component, color, spacing, text style, icon or size; when adapting a desktop screen to mobile; when reviewing a CFA mockup for consistency; when defending a design decision with a UX law or a WCAG 2.2 rule; when turning a flow into design: mobile and web sections built by brief and chart (brief.md from idea-to-flow + FigJam diagram: lanes, screen labels, notes, arrows). Triggers: flow to design, UX law, WCAG, защита, mobile and web, by brief and chart, по брифу и схеме, CFA, CFA Institute, дизайн-система CFA, собери экран, макет, мобильная версия, компонент, токен, Figma layout, flow, секция, сценарий по брифу, стрелки."
 ---
 
 # CFA Institute design system — how to build layouts
 
-Source file: **CFA institute**, fileKey `cmDofY8niC0zkvy6a5c7c5`. Components, variables, styles and icons all live in this one file: foundations on Colors / Typography / Spacing, Radius & Effects / Icons, one page per component, templates on **Key screens**. Product screens are on the **design** page: desktop 1440 × 900 frames on top, mobile 390 × 844 in sections **Mobile · Auth / Mobile · Onboarding / Mobile · App** below; Mobile / Mock exams and Mobile / Mentor are in the section **Skill test · cfa-figma 1.0.0**. Page **_service** holds the `Flow / Heading` labels and the FigJam arrow sample for flow sections.
+Source file: **CFA institute**, fileKey `cmDofY8niC0zkvy6a5c7c5`. Components, variables, styles and icons all live in this one file: foundations on Colors / Typography / Spacing, Radius & Effects / Icons, one page per component, templates on **Key screens**. Product screens are on the **design** page: desktop 1440 × 900 frames on top, mobile 390 × 844 in sections **Mobile · Auth / Mobile · Onboarding / Mobile · App** below; Mobile / Mock exams and Mobile / Mentor are in the section **Skill test · cfa-figma 1.0.0**. Page **_service** holds the `Flow / Heading` labels and the FigJam arrow sample for flow sections. **New screens are 375 × 812 (mobile) and 1440 × 1024 (web)**; the older 390 × 844 and 1440 × 900 frames on **design** are references, don't resize them.
 
 ## How the skill is organized
 
@@ -15,6 +15,7 @@ Source file: **CFA institute**, fileKey `cmDofY8niC0zkvy6a5c7c5`. Components, va
 | references/tokens.md | collections, modes, all variables with ids, values and keys; text, effect and paint styles | binding colors, spacing, radius, sizes, text |
 | references/icons.md | icon names, ids, keys, typical use | you need an icon |
 | references/arrows.md | cloning the FigJam arrow sample: magnets, line type, label, traps | laying out a flow section |
+| references/ux-laws.md | which UX law or WCAG 2.2 rule stands behind each rule of this skill, and how to defend a decision | writing a note on a screen, defending a layout |
 | references/changelog.md | version history | releasing a new version |
 
 ## Hard rules
@@ -63,8 +64,8 @@ Source file: **CFA institute**, fileKey `cmDofY8niC0zkvy6a5c7c5`. Components, va
 | User initials | Avatar S (mobile top bar), M (desktop header), L (profile) | — |
 | Block of related content | Card (Raised; Outlined for secondary items) + Content slot | Fill |
 | **Desktop** navigation | Sidebar (current Nav item Active) | 240, left |
-| **Mobile** navigation | Tab bar (Active = section) | 390, bottom |
-| **Mobile** header | Top bar: Brand / Title / Back | 390 × 56, top |
+| **Mobile** navigation | Tab bar (Active = section) | Fill screen width, bottom |
+| **Mobile** header | Top bar: Brand / Title / Back | Fill screen width × 56, top |
 
 Section mapping for Sidebar and Tab bar: Home → Home; Study plan → Study plan; Practice, Mock exams, practice results → Practice; Mentor → Mentor; Profile, settings, Plans & pricing → Profile (mobile) / Plans & pricing (desktop sidebar).
 
@@ -101,7 +102,7 @@ One control size per row. Radii: `radius/md` 12 controls and info blocks, `radiu
 
 | | Desktop | Mobile |
 |---|---|---|
-| Frame | 1440 × 900 | 390 × 844, fixed height, clip content |
+| Frame | 1440 × 1024 | 375 × 812, fixed height, clip content; Top bar, Content, Footer and Tab bar Fill the width (tested: both bars fit 375 without overflow) |
 | App navigation | Sidebar left | Top bar top + Tab bar bottom |
 | Auth (sign up, sign in, reset) | white form panel left + illustration / feature cards right | single column on `surface/card`: Top bar (Brand without avatar on entry screens, Back on steps) → titles → fields → actions; copyright Caption on Welcome |
 | Onboarding | stepper panel left, question right | Top bar (Brand on step 1, Back + "Setting up your plan" on 2–4) → Step row → H2 question → Choice cards; **Footer** pinned with Primary Continue |
@@ -154,9 +155,9 @@ Before building a feature's screens, read `features/<feature>/brief.md` and the 
 5. The next lane starts under the last screen of the previous lane; its row is shifted right, the transition is a straight vertical arrow. The target pair stands exactly under the source pair (same x), and the arrow goes Light → Light (BOTTOM → TOP; TOP → BOTTOM when the target is in a row above). Never a diagonal across rows.
 6. Lane title: `Flow / Heading` Size=Lane, Title "<letter> · <name>", Show description off, 190 px above the lane's screens, width = screen width.
 7. Screen label: `Flow / Heading` Size=Screen, Title "<code> · <name>", Description "When: <user action in their words>" (not "When: state = paid"). Bottom edge 18 px above the screen, width 480.
-8. Note: **Alert Tone=Info** (the system's notice component), under the screen, gap 32, width 320; several notes stacked with step 12. A note says what matters on the screen and why (rule, limit, behaviour). Open questions stay in the brief, never on screens.
+8. Note: **Alert Tone=Info** (the system's notice component), under the screen, gap 32, width 320; several notes stacked with step 12. **Every screen has at least one note** (with a theme pair: under the Dark screen). A note says what matters on the screen and why (rule, limit, behaviour); when it explains a layout decision, it names the UX law or WCAG 2.2 rule from references/ux-laws.md, e.g. "One Primary per screen — Hick's law". Open questions stay in the brief, never on screens.
 9. Two themes: Dark on the left (`115:0`), Light on the right at the same y — a clone of the dark screen with Theme mode Light (`106:1`), never rebuilt by hand. One theme: notes go to the right of the screen instead.
-10. Grid: mobile 390 × 844, Light copy at x + 430, column step 1100. Web 1440 × 900 (desktop layout: Sidebar, not Tab bar — see Desktop vs mobile), Light copy at x + 1520, column step 3400. Row step: tallest screen in the row + 600. Layout first, arrows after.
+10. Grid: mobile **375 × 812**, Light copy at x + 415, column step 1100. Web **1440 × 1024** (desktop layout: Sidebar, not Tab bar — see Desktop vs mobile), Light copy at x + 1520, column step 3400. These sizes are fixed for flow sections: never 390 × 844 or 1440 × 900 there. Row step: tallest screen in the row + 600. Layout first, arrows after.
 11. Frame name: "<Area> / <code> · <name> · <theme>", e.g. `Mobile / B2 · Checkout · Dark`, `Web / B2 · Checkout · Dark`.
 12. Arrows are only clones of the FigJam connector on page **_service** (section "Arrow sample"); recipe in references/arrows.md. One arrow per forward transition, labelled with the same action as in FigJam (rules 14–15 say when a note replaces it).
 13. Language: every label on the canvas (lane titles, screen labels, "When:", notes, arrow labels) is in the interface language — English for CFA. If the FigJam diagram is in another language, ask to redraw it with idea-to-flow; don't mix languages in one section.
@@ -164,4 +165,4 @@ Before building a feature's screens, read `features/<feature>/brief.md` and the 
 15. Alternative states that replace one screen (empty, error, nothing due) stand in one column, one under another. Only the first gets an arrow; every other one gets a note "Shown instead of <code> when …, from <codes>".
 16. Data is continuous: the same course, question, price and user on every screen of the flow. Placeholder text ("Title", "Lorem") is a mistake.
 17. Added or removed a screen → renumber codes along the path with no gaps, fix labels, "When:" lines and arrows.
-18. Before handing off, screenshot both sections: no arrow crosses a screen or goes diagonal across more than one row, no labels overlap, one language, every diagram node is in each section (except screens the brief marks for the other platform), every diagram transition is an arrow or a note, mobile and web use the same codes and the same data.
+18. Before handing off, screenshot both sections: every frame is 375 × 812 or 1440 × 1024, every screen has a label, a "When:" line and at least one note, no arrow crosses a screen or goes diagonal across more than one row, no labels overlap, one language, every diagram node is in each section (except screens the brief marks for the other platform), every diagram transition is an arrow or a note, mobile and web use the same codes and the same data.
