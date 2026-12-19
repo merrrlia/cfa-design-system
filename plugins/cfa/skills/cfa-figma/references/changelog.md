@@ -2,6 +2,13 @@
 
 Each release: edit SKILL.md or references → bump the version in `plugins/cfa/.claude-plugin/plugin.json` and at the start of the SKILL.md description → add an entry here → commit → push.
 
+## 1.2.2 — 2026-12-19
+
+From the rehearsal run (feature study-reminders, mobile + web).
+- cfa-figma rule 19: a second way into a screen whose straight arrow would cross another screen becomes a note on the source screen; one incoming arrow per screen from its main path. (A1 → A3 “Add time” would have crossed A2.)
+- cfa-figma rule 20: entries from outside the section (push, email, a tab, Profile, Onboarding) are not arrows: the "When:" line names the entry, a note names the existing screen it leads to; diagram ovals and parallelograms never become frames.
+- cfa-figma rule 12 points to rules 19–20.
+
 ## 1.2.1 — 2026-12-18
 
 From the exam card CSE5134 UX/UI Design.

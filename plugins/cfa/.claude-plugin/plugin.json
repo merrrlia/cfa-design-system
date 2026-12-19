@@ -1,7 +1,7 @@
 {
   "name": "cfa",
   "description": "CFA Institute design system: from idea to layout — product brainstorming, grilling, idea-to-flow (brief + FigJam flow) and cfa-figma (mobile and web layouts, component catalog, tokens)",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "author": { "name": "merrrlia" },
   "keywords": ["figma", "design-system", "cfa"]
 }
